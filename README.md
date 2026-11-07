@@ -28,10 +28,12 @@ capability**, a **root-cause walkthrough**, and a **cluster-tool demo**
 | `plasmafab/simulate.py` | Production histories with injectable faults (an imperfect PM, an MFC calibration step) and a full TCO / p-i-n / TCO **stack builder** in cluster-tool or air-break mode |
 | `plasmafab/fmea.py` | **PFMEA** scaffolding (S/O/D, RPN) with *measured* detection: inject a failure mode, count runs-to-alarm, score D from the experiment |
 | `app.py` | Streamlit dashboard: live SPC with event injection, DOE window explorer, capability tab |
-| `notebooks/root_cause_bad_pm.py` | Excursion investigation, chart → signature → physics → corrective procedure |
+| `notebooks/root_cause_bad_pm.py` | Excursion investigation: chart → fingerprint across all signals → each candidate fault injected and compared → corrective procedure |
 | `notebooks/eight_d_report.py` | The same incident written up as a formal **8D report** (D1–D8): containment, root cause, verified fix, recurrence prevention |
-| `notebooks/dmaic_capability_study.py` | **Six Sigma DMAIC** case study: a stable-but-not-capable film spec taken from Cpk 0.65 to >3 via CCD response surfaces and a process-window move, closed with a control plan |
+| `notebooks/dmaic_capability_study.py` | **Six Sigma DMAIC** case study: a stable-but-not-capable film spec taken from Cpk 0.65 to 3.15 (uniformity) and 0.16 to 2.31 (rate) via CCD response surfaces and a process-window move, closed with a control plan |
 | `notebooks/pfmea_pecvd.py` | Worked **process FMEA** for the PECVD step: detection ratings backed by injected-failure experiments, top risks actioned and re-scored |
+| `plasmafab/report.py` | Shared plot style for the rendered report pages |
+| `tools/render_reports.py` | Executes the notebooks and renders them as the report pages on nanodevo.github.io (code hidden behind a button, glossary, site menu) |
 | `notebooks/tool_matching_qual.py` | **Tool qualification & chamber matching**: OQ/PQ-style release with TOST equivalence testing - holds a mis-calibrated chamber, releases it after the fix into fleet SPC |
 
 ![RIE process window](docs/process_window.png)
