@@ -33,7 +33,7 @@ st.markdown(
     f"[Six Sigma DMAIC]({_RP}dmaic_capability_study.html) · "
     f"[PFMEA with measured detection]({_RP}pfmea_pecvd.html) · "
     f"[tool matching & qualification]({_RP}tool_matching_qual.html) · "
-    f"[root cause walkthrough]({_RP}root_cause_bad_pm.html)")
+    f"[root-cause analysis]({_RP}root_cause_bad_pm.html)")
 
 TOOLS = {"PECVD (a-Si:H deposition)": "pecvd", "RIE (SF6 etch)": "rie",
          "Sputter (TCO: AZO)": "sputter"}
@@ -116,29 +116,29 @@ the way it did when we qualified it?*
 
 **The words behind the abbreviations:**
 
-- **SPC — Statistical Process Control.** Watching a repeating process with
+- **SPC (Statistical Process Control).** Watching a repeating process with
   control charts instead of gut feeling. The **center line** is the average of
   the healthy baseline runs; the **UCL/LCL** (upper/lower control limit) sit
   3 standard deviations away. Points are expected to scatter inside them.
-- **PM — Preventive Maintenance.** Scheduled service of the machine (open the
+- **PM (Preventive Maintenance).** Scheduled service of the machine (open the
   chamber, clean, replace parts). Here you can inject a *bad* PM: quality 1.0
   means perfectly restored, low quality means the chamber came back in worse
-  condition (e.g. not re-seasoned) — a classic real-world fault.
-- **MFC — Mass Flow Controller.** The valve that doses gas into the chamber.
+  condition (e.g. not re-seasoned), a common real-world fault.
+- **MFC (Mass Flow Controller).** The valve that doses gas into the chamber.
   A calibration step means it suddenly delivers slightly different flow than
   its display claims.
 - **Western Electric rules.** Four classic alarm patterns (e.g. "one point
   beyond 3 sigma", "9 points in a row on one side of center") that catch
   shifts too small to cross the limits outright.
-- **Chart types:** **Individuals (I-MR** — individuals & moving range**)**
+- **Chart types:** **Individuals (I-MR,** individuals and moving range**)**
   plots every single run. **EWMA** (exponentially weighted moving average)
   plots a smoothed running average, which exposes slow drift much earlier.
   **X-bar / R** groups runs into lots of 5 and plots each lot's average
-  (X-bar) and range (R) — the classic factory chart.
+  (X-bar) and range (R), the standard factory chart.
 
 **How to read it:** with the default bad PM at run 150, the chart should be
 quiet before 150 and start flagging (red x marks) a handful of runs after.
-Set PM quality to 1.0 and the alarms should disappear — a healthy tool gives
+Set PM quality to 1.0 and the alarms should disappear: a healthy tool gives
 a quiet chart.
 """)
     left, right = st.columns([1, 3])
@@ -228,12 +228,12 @@ with tab_doe:
     with st.expander("What am I looking at? (plain-language guide)",
                      expanded=False):
         st.markdown("""
-This tab answers the development question: *which recipe settings actually
-work?* Instead of changing one knob at a time, a **DOE — Design of
-Experiments** — runs a small, deliberately chosen set of recipe combinations
+This tab answers the development question: *which recipe settings
+work?* Instead of changing one knob at a time, a **DOE (Design of
+Experiments)** runs a small, deliberately chosen set of recipe combinations
 and fits a statistical model to the results.
 
-- **CCD — Central Composite Design.** A standard experiment plan (corner
+- **CCD (Central Composite Design).** A standard experiment plan (corner
   points + center points + one-knob-out "star" points, 28 runs here) that is
   just rich enough to fit curved response models.
 - **Response surface.** The fitted model's prediction of one output (color
@@ -248,7 +248,7 @@ and fits a statistical model to the results.
   scaled to -1...+1, so the numbers are directly comparable.
 
 **Try:** tighten one spec and watch the green window shrink. If the window
-disappears, the specs are not achievable with this tool — also an answer.
+disappears, the specs are not achievable with this tool, which is also a result.
 """)
     left, right = st.columns([1, 3])
     with left:
@@ -349,14 +349,14 @@ with tab_apc:
                      expanded=False):
         st.markdown("""
 The monitoring tab only *detects* problems. This tab *fixes* them
-automatically: **APC — Advanced Process Control**, here in its most common
+automatically: **APC (Advanced Process Control)**, here in its most common
 form, the **run-to-run controller** (adjusts the recipe between runs, not
 during a run).
 
 The logic after every run: compare the measurement to the target, update a
 smoothed estimate of how far off the tool currently is (the same EWMA
-averaging as on the monitoring tab), and trim one recipe knob — here RF
-power — so the *next* run lands back on target.
+averaging as on the monitoring tab), and trim one recipe knob (here RF
+power) so that the *next* run lands back on target.
 
 - **Grey trace:** the tool left alone. After the bad maintenance at run 150
   it drifts off target and stays off.
@@ -364,8 +364,8 @@ power — so the *next* run lands back on target.
   bottom chart shows the price: RF power quietly climbs to compensate.
 - **Lambda:** the controller's memory. High = reacts fast but chases random
   noise; low = smooth but slow to respond to a real shift. Try both extremes.
-- **Deadband:** "don't touch the knob while the error is smaller than X" —
-  avoids constant fiddling driven by pure noise.
+- **Deadband:** "don't touch the knob while the error is smaller than X";
+  avoids constant adjustment driven by noise.
 - **Cpk** (see Capability tab) improves because the process is re-centered.
   It does not become perfect: feedback can restore the *average*, but it
   cannot remove the run-to-run *scatter* of the tool itself.
@@ -427,7 +427,7 @@ power — so the *next* run lands back on target.
         m1.metric("post-PM Cpk, open loop", f"{cpk_u:.2f}")
         m2.metric("post-PM Cpk, controlled", f"{cpk_c:.2f}")
         m3.metric("clamped runs", int(ctl["clamped"].sum()))
-        st.caption("Honest limit: R2R restores centering; it cannot reduce "
+        st.caption("Limit: R2R restores centering; it cannot reduce "
                    "the tool's inherent run-to-run noise. Controller gain "
                    "comes from the DOE response-surface slope.")
 
@@ -440,7 +440,7 @@ with tab_cap:
 **Process capability** asks: how comfortably does the process fit inside the
 specification limits a customer (or the next process step) demands?
 
-- **LSL / USL — Lower / Upper Specification Limit.** The tolerance band the
+- **LSL / USL (Lower / Upper Specification Limit).** The tolerance band the
   product must stay inside. Note these come from the *product*, unlike
   control limits, which come from the *process*.
 - **Cp.** Ratio of the spec width to the process spread (6 standard
@@ -451,8 +451,8 @@ specification limits a customer (or the next process step) demands?
 - **Rules of thumb:** Cpk ≥ 1.33 counts as a capable process; ≥ 1.67 is
   expected for critical parameters.
 
-**Try:** drag the limits closer together and watch Cp/Cpk fall — that's the
-negotiation between what the design wants and what the tool can do.
+**Try:** drag the limits closer together and watch Cp/Cpk fall: this is the
+trade-off between what the design needs and what the tool can do.
 """)
     st.markdown("Process capability of the qualified recipe on a healthy "
                 "tool (no injected faults).")

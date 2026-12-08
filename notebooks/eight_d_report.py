@@ -114,7 +114,7 @@ print(f"quarantined: {len(quarantined)} runs (run {quarantined.min()} to {quaran
 #
 # The three signals form a fingerprint: rate down, non-uniformity and defects up, all as a step at the
 # maintenance. Each suspected cause leaves its own fingerprint, so the candidates can be tested by injecting
-# each one into the same simulated tool. The [root-cause walkthrough](root_cause_bad_pm.html) does that in
+# each one into the same simulated tool. The [root-cause analysis](root_cause_bad_pm.html) does that in
 # full; the result is:
 #
 # | Candidate cause | Rate | Non-uniformity | Defects | Verdict |

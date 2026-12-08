@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Tool qualification and chamber matching: releasing chamber B
+# # Qualification and matching of a second PECVD chamber
 #
 # <div class="byline">A worked example on simulated data from the plasmafab toolkit: a second PECVD chamber has
 # to prove that it makes the same film as the reference chamber before production may run on both.</div>
@@ -79,7 +79,7 @@ p1, *_ = ttost_ind(ref[RESP], chb[RESP], -delta, +delta)
 # ## Step 3: Fix and re-qualify
 #
 # The offset points at RF delivery: the rate is low while uniformity and defects are unremarkable, the RF
-# fingerprint from the [root-cause walkthrough](root_cause_bad_pm.html). After the match is re-calibrated, the
+# fingerprint from the [root-cause analysis](root_cause_bad_pm.html). After the match is re-calibrated, the
 # whole qualification is repeated. A failed qualification gets a re-test, never a waiver.
 
 # %%
@@ -145,7 +145,8 @@ for name, frame in (("reference", ref), ("chamber B", chb2)):
     print(f"{name}: {inside:.0%} of its qualification runs inside the shared limits")
 
 # %% [markdown]
-# ## Takeaway
+# ## Conclusion
 #
-# Qualify, prove equivalence, fix and re-test when the proof fails, then keep the fleet on one chart. The same
-# logic works for a tool returning from repair or a process moving to a second site.
+# The second chamber is qualified, tested for equivalence with the reference, fixed and re-tested when the test
+# fails, and then kept on one control chart with the fleet. The same procedure applies to a tool returning from
+# repair or a process moving to a second site.

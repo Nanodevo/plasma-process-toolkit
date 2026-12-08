@@ -1,6 +1,6 @@
 """Statistical process control for the virtual tools.
 
-Implements the pieces a fab actually uses day to day:
+Implements the monitoring methods used in fabs:
 
 * individuals / moving-range (I-MR) control charts,
 * X-bar / R charts for subgrouped data,

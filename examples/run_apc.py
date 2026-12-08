@@ -62,7 +62,7 @@ def main():
           f"{ctl['dep_rate_nm_min'].loc[PM_AT+10:].mean() - tgt:+.2f}")
     print(f"post-PM Cpk (+-3% specs): {cpk_u:.2f} -> {cpk_c:.2f}")
     print("wrote docs/apc_r2r.png")
-    print("Note the honest limit: R2R recovers centering; it cannot reduce "
+    print("Limit: R2R recovers centering; it cannot reduce "
           "the tool's inherent run-to-run noise.")
 
 

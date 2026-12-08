@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Root-cause walkthrough: the drop after a maintenance
+# # Root-cause analysis of a deposition-rate drop after maintenance
 #
 # <div class="byline">A worked example on simulated data from the plasmafab toolkit. The same incident as the
 # <a href="eight_d_report.html">8D report</a>, followed step by step: when did it start, what changed, which
@@ -170,9 +170,9 @@ print(df[["wall_factor", "rf_match"]].loc[[148, 152]].round(3).to_string())
 # either. The fix is procedural: season the chamber, re-tune the match, check with a witness run, and add a
 # qualification gate after every maintenance before the tool is released.
 #
-# ## Takeaway
+# ## Conclusion
 #
-# The chart says **when**. The fingerprint across all signals says **what**. Injecting each candidate fault
-# and comparing fingerprints says **which**, with evidence. The gate after maintenance makes sure it does not
-# happen silently again. The same loop applies to a device: in my thesis, the comparison of samples pointed to
-# the deposition conditions as the limit of the devices.
+# The control chart shows when the excursion started, the fingerprint across all signals shows what changed,
+# and injecting each candidate fault shows which fault it was. The gate after maintenance prevents a silent
+# repeat. In my thesis, comparing the samples in the same way pointed to the deposited layers and to design
+# details as the limits of the devices.

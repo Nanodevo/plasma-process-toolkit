@@ -1,19 +1,19 @@
-# plasmafab — a virtual plasma fab
+# plasmafab: a virtual plasma fab
 
 Physics-light **PECVD, RIE and magnetron-sputter tool models** wrapped in the
 daily toolkit of a plasma process & equipment engineer: **Design of
 Experiments**, **SPC monitoring**, **run-to-run (APC) control**, **process
-capability**, a **root-cause walkthrough**, and a **cluster-tool demo**
-(PECVD + sputter on one vacuum system) — with a Streamlit dashboard on top.
+capability**, a **root-cause analysis** and a **cluster-tool demo**
+(PECVD + sputter on one vacuum system), with a Streamlit dashboard on top.
 
 > **All data in this project is simulated.** The tool models follow textbook
 > plasma-processing behaviour and are documented in
 > [`plasmafab/models.py`](plasmafab/models.py), but they are invented, not
 > calibrated to any real equipment. I built this to practise, in code, the
 > methods used around real plasma tools: my hands-on background is thesis
-> work fabricating and characterizing a-Si:H single-photon avalanche diodes
-> (RIE mesa etch on PECVD-deposited stacks) — see
-> [nanodevo.github.io](https://nanodevo.github.io).
+> work on a-Si:H single-photon avalanche diodes: patterning mesas (UV
+> lithography, wet etch, RIE) on pre-deposited PECVD stacks and characterizing
+> them (see [nanodevo.github.io](https://nanodevo.github.io)).
 
 ![SPC catches a bad PM](docs/spc_bad_pm.png)
 
@@ -44,7 +44,7 @@ capability**, a **root-cause walkthrough**, and a **cluster-tool demo**
 pip install -e .
 python examples/run_doe.py                    # DOE screening + CCD in the terminal
 python examples/run_apc.py                    # run-to-run control, open vs closed loop
-python notebooks/root_cause_bad_pm.py         # root-cause walkthrough (or run cells in VS Code)
+python notebooks/root_cause_bad_pm.py         # root-cause analysis (or run cells in VS Code)
 python notebooks/eight_d_report.py            # the incident as a formal 8D report
 python notebooks/dmaic_capability_study.py    # Six Sigma DMAIC capability project
 python notebooks/pfmea_pecvd.py               # PFMEA with measured detection ratings
@@ -52,19 +52,19 @@ python notebooks/tool_matching_qual.py        # chamber matching + qualification
 streamlit run app.py                          # dashboard
 ```
 
-## The three demos
+## Demos
 
 **1. DOE process windows.** A 28-run face-centred CCD on the virtual RIE tool
 fits quadratic response surfaces (R² ≥ 0.94) for etch rate, non-uniformity and
 selectivity, then intersects spec limits into a process window. The window is
-genuinely bounded: rate pushes toward high power/bias, selectivity pushes back.
+bounded: rate pushes toward high power/bias, selectivity pushes back.
 
 **2. SPC tool monitoring.** A qualified recipe runs for 300 lots while the tool
 ages. Inject a bad PM (chamber not re-seasoned) and watch the I-chart's Western
-Electric rules and the EWMA chart flag it within a handful of runs — with
-limits frozen on the qualified baseline, the way a fab actually runs SPC.
+Electric rules and the EWMA chart flag it within a handful of runs, with
+limits frozen on the qualified baseline, as in fab SPC practice.
 
-**3. Root cause.** The walkthrough pins the excursion in time (rule hits at
+**3. Root cause.** The analysis pins the excursion in time (rule hits at
 run ~157 after a PM at 150), reads the multivariate signature (rate down a few
 percent, defects up double-digit), reasons to the subsystem (wall seasoning,
 not MFC or RF match), verifies against the simulation's hidden tool state, and
@@ -75,8 +75,8 @@ ends in a corrective procedure: a post-PM qualification gate.
 controller: the DOE response-surface slope becomes the controller gain, and RF
 power is trimmed each run to hold deposition rate on target through tool aging
 and the bad PM. Post-PM Cpk recovers from −0.03 (open loop) to the
-noise-limited value — and the demo states the honest limit: R2R restores
-centering, it cannot reduce the tool's inherent run-to-run noise.
+noise-limited value. R2R restores centering; it cannot reduce the tool's
+inherent run-to-run noise.
 
 ![Run-to-run control](docs/apc_r2r.png)
 
@@ -84,16 +84,15 @@ centering, it cannot reduce the tool's inherent run-to-run noise.
 TCO / a-Si:H p-i-n / TCO stack both ways: on one vacuum system (the one-unit
 PECVD + sputter configuration my thesis samples were produced on) and on
 standalone tools with an air break between TCO and silicon. The air break
-costs ~5x in interface defects and ~25% in contact resistivity — the concrete
-argument for integrated deposition platforms.
+costs ~5x in interface defects and ~25% in contact resistivity, which is why
+these layers are deposited on integrated platforms.
 
-## Honest scope
+## Scope
 
-This is a learning-in-public project, built in preparation for plasma process
-engineering roles. The statistics (DOE, SPC, capability) are implemented from
+This project was built in preparation for plasma process engineering roles. The statistics (DOE, SPC, capability) are implemented from
 the standard definitions and verified against known constants; the plasma
-models are qualitative. I have not run DOE or SPC in a production fab — this
-repo is how I closed that gap before someone pays me to do it on real tools.
+models are qualitative. I have not run DOE or SPC in a production fab;
+this repository practises the methods on simulated tools.
 
 ## License
 

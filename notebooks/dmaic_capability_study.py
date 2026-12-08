@@ -1,5 +1,5 @@
 # %% [markdown]
-# # DMAIC study: bringing a PECVD film to capability
+# # DMAIC capability study of a PECVD film
 #
 # <div class="byline">A worked example on simulated data from the plasmafab toolkit: a recipe that runs stably
 # but misses its uniformity specification too often is moved, by a designed experiment, into the middle of its

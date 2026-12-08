@@ -28,7 +28,7 @@ GOAT = ('<script data-goatcounter="https://nanodevo.goatcounter.com/count" '
 PAGES = {
     "eight_d_report": "An 8D report on a simulated PECVD incident: a deposition-rate drop after "
                       "maintenance, from the alarm through containment and root cause to a verified fix.",
-    "root_cause_bad_pm": "Root-cause walkthrough on a simulated PECVD tool: which fault leaves the "
+    "root_cause_bad_pm": "Root-cause analysis on a simulated PECVD tool: which fault leaves the "
                          "fingerprint seen after a maintenance, tested by injecting each candidate.",
     "dmaic_capability_study": "A DMAIC study on a simulated PECVD recipe: a designed experiment finds the "
                               "process window, and film uniformity goes from not capable to capable.",
